@@ -1,0 +1,19 @@
+{
+  "guilda": {
+    "nome": "RX E-Sports 45",
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfTquhtO7WbHrqoEXkC1lwZ9KlcvQJ0FjD9ouNCX2KCgB7Utw/viewform?usp=header",
+    "chamada": "Venha fazer parte da nossa equipe!",
+    "intro": "Quer jogar em uma guilda que realmente valoriza seus players? Na RX E-Sports 45, você participa de campeonatos oficiais da organização e torneios internos exclusivos para a tropa, disputando prêmios em dinheiro, passes e codiguins de armas e roupas. Clique no botão, envie sua ficha no formulário e aguarde nossa análise!",
+    "vantagens": [
+      { "icone": "", "titulo": "Campeonatos e eventos", "texto": "Dispute campeonatos e eventos com premiações da própria RX E-Sports." },
+      { "icone": "", "titulo": "Prêmios em dinheiro", "texto": "Jogue pelo topo e concorra a premiações em dinheiro." },
+      { "icone": "", "titulo": "Codiguin de skins e passes", "texto": "Ganhe codiguin de skin de armas, roupas e passes." },
+      { "icone": "", "titulo": "Torneios exclusivos da RX 45", "texto": "Campeonatos internos para a galera se divertir entre si, também com premiações." }
+    ],
+    "passos": [
+      { "titulo": "Preencha o formulário", "texto": "Clique no botão e responda o formulário de recrutamento da RX 45." },
+      { "titulo": "Aguarde a análise", "texto": "A equipe de recrutamento avalia a sua inscrição." },
+      { "titulo": "Entre para a guilda", "texto": "Com a adesão confirmada, você passa a fazer parte da RX 45 e dos campeonatos." }
+    ]
+  }
+}

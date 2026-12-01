@@ -1,0 +1,1 @@
+{ "name": "rx45-recrutamento", "version": "1.0.0", "description": "Site de recrutamento da guilda RX E-Sports 45", "scripts": { "start": "node server.js" }, "engines": { "node": ">=16" } }
