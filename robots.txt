@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: [https://rxrecrutamento.onrender.com/sitemap.xml](https://rxrecrutamento.onrender.com/sitemap.xml)
