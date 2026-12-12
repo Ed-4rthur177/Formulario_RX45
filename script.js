@@ -163,7 +163,22 @@ const iconesVantagens = [
 ];
 
 
-// conteúdo vem direto do arquivo db.json (compatível com GitHub Pages)
+// === CONFIGURAÇÃO DO SUPABASE ===
+const SUPABASE_URL = 'https://squqhtfddbjcioelbxil.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_EXmpeGNaRXg2pSHBWaZBYg_E_wQmZ4m';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// lê ?guilda=XX na URL (se não houver, usa '06' como padrão)
+const guildaAtual = new URLSearchParams(window.location.search).get('guilda') || '06';
+
+// faz todos os botões do site rolarem até o formulário interno
+document.querySelectorAll('[data-form]').forEach(a => {
+  a.href = '#formulario';
+  a.removeAttribute('target');
+  a.removeAttribute('rel');
+});
+
+// carrega os textos e vantagens do db.json
 fetch('db.json').then(r => r.json()).then(dados => {
   const g = dados.guilda;
   $('#chamada').textContent = g.chamada;
@@ -171,8 +186,53 @@ fetch('db.json').then(r => r.json()).then(dados => {
   $('#vantagens').innerHTML = g.vantagens.map((v, i) => `<article class="card"><div class="ico">${iconesVantagens[i] || iconesVantagens[0]}</div><h3>${v.titulo}</h3><p>${v.texto}</p></article>`).join('');
   $('#passos').innerHTML = g.passos.map(p => `<li><h3>${p.titulo}</h3><p>${p.texto}</p></li>`).join('');
   document.querySelectorAll('.card').forEach(c => tilt(c, 10));
-  document.querySelectorAll('[data-form]').forEach(a => {
-    if (/^https?:\/\//.test(g.formUrl)) { a.href = g.formUrl; a.target = '_blank'; a.rel = 'noopener'; }
-    else a.addEventListener('click', e => { e.preventDefault(); aviso('O link do formulário será liberado em breve!'); });
-  });
 }).catch(() => aviso('Não foi possível carregar os dados da guilda.'));
+
+// envia as respostas do formulário direto para o PostgreSQL no Supabase
+const form = $('#form-rx');
+if (form) {
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('#btn-enviar');
+    const status = $('#form-status');
+    const dados = Object.fromEntries(new FormData(form).entries());
+
+    const telLimpo = dados.whatsapp.replace(/\D/g, '');
+    if (telLimpo.length < 10 || telLimpo.length > 11) {
+      aviso('Informe o WhatsApp com DDD (ex: 11 99999-9999).');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+    status.textContent = '';
+
+    const { error } = await db.from('inscricoes').insert([{
+      guilda_id: guildaAtual,
+      nome: dados.nome.trim(),
+      idade: Number(dados.idade),
+      nick: dados.nick.trim(),
+      uid: dados.uid.trim(),
+      level: Number(dados.level),
+      patente: dados.patente.trim(),
+      honras: Number(dados.honras),
+      whatsapp: '+55' + telLimpo,
+      plataforma: dados.plataforma,
+      foco: dados.foco,
+      ja_foi_rx: dados.jaFoiRx,
+      coloca_tag: dados.colocaTag
+    }]);
+
+    if (error) {
+      console.error(error);
+      aviso('Erro ao enviar inscrição. Tente novamente.');
+    } else {
+      form.reset();
+      status.textContent = 'Inscrição enviada com sucesso! Aguarde o contato da liderança.';
+      aviso('Inscrição salva com sucesso!');
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Enviar inscrição';
+  });
+}
