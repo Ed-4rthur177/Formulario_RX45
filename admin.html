@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel da Liderança | RX E-Sports</title>
+<link rel="icon" type="image/jpeg" href="img/RX06.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Kanit:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#ffb800;--gold2:#ffd84d;--deep:#8a5a00;--mut:#b8b8b8;--bg:#070707;--card:#12100a;--red:#ff4d4d;--green:#25d366}
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;background:radial-gradient(ellipse at 80% 0,#2b2000,transparent 50%),var(--bg);color:#fff;font:500 1rem/1.5 Barlow,'Segoe UI',sans-serif}
+  h1,h2,h3,.brand,.btn{font-family:Kanit,Impact,sans-serif;font-style:italic;font-weight:800}
+
+  /* Login */
+  .login-wrap{min-height:100vh;display:grid;place-items:center;padding:1.5rem}
+  .login-box{width:100%;max-width:410px;padding:2.2rem 1.8rem;border:1.5px solid rgba(255,184,0,.45);border-radius:12px;
+    background:linear-gradient(160deg,#181408,#070707);box-shadow:0 24px 55px rgba(0,0,0,.8)}
+  .login-box h1{font-size:1.9rem;text-transform:uppercase;margin-bottom:.3rem;color:var(--gold2)}
+  .login-box p{color:var(--mut);margin-bottom:1.5rem;font-size:.95rem}
+  .field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+  .field span{font-size:.9rem;font-weight:700;color:var(--gold2)}
+  .field input,.toolbar input,.toolbar select{padding:.75rem .95rem;border:1px solid rgba(255,184,0,.35);border-radius:8px;
+    background:#0d0d0d;color:#fff;font:500 1rem Barlow,'Segoe UI',sans-serif}
+  .field input:focus,.toolbar input:focus,.toolbar select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,184,0,.18)}
+  .erro-login{margin-top:.9rem;color:var(--red);font-size:.92rem;font-weight:600;min-height:1.3em;text-align:center}
+
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.75rem 1.35rem;border:0;border-radius:8px;cursor:pointer;
+    text-decoration:none;font-size:.98rem;color:#111;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#e58c00);
+    box-shadow:0 4px 0 var(--deep);transition:transform .15s,opacity .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.full{width:100%;padding:.9rem}
+  .btn.ghost{background:rgba(255,184,0,.1);color:var(--gold2);border:1px solid rgba(255,184,0,.4);box-shadow:none;font-family:Barlow,sans-serif;font-style:normal;font-weight:700}
+  .btn.ghost:hover{background:rgba(255,184,0,.2)}
+  .btn.wpp{background:#123820;color:#6effa1;border:1px solid rgba(37,211,102,.45);box-shadow:none;font-family:Barlow,sans-serif;font-style:normal;font-weight:700}
+  .btn.wpp:hover{background:#194f2d}
+  .btn.del{background:rgba(255,77,77,.12);color:#ff8080;border:1px solid rgba(255,77,77,.35);box-shadow:none;font-family:Barlow,sans-serif;font-style:normal;font-weight:700}
+  .btn.del:hover{background:rgba(255,77,77,.25)}
+
+  /* Painel */
+  .hidden{display:none!important}
+  .topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+    padding:.9rem 5vw;background:rgba(0,0,0,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,184,0,.3)}
+  .brand{display:flex;align-items:center;gap:.65rem;color:#fff;font-size:1.25rem}
+  .brand img{height:38px;border-radius:6px}
+  .badge{padding:.2rem .65rem;border-radius:999px;background:rgba(255,184,0,.16);border:1px solid rgba(255,184,0,.45);
+    color:var(--gold2);font:700 .85rem Barlow,sans-serif}
+  .top-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:1.8rem 5vw 4rem}
+  .toolbar{display:grid;grid-template-columns:1.8fr .8fr .9fr;gap:.9rem;margin-bottom:1.8rem}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.3rem}
+  .card{display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem;padding:1.35rem;border-radius:10px;
+    background:linear-gradient(160deg,#17140b,#0b0b0b);border:1px solid rgba(255,184,0,.35);box-shadow:0 16px 34px rgba(0,0,0,.6)}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;border-bottom:1px solid rgba(255,184,0,.2);padding-bottom:.8rem}
+  .card-nick{font-size:1.35rem;color:var(--gold2);line-height:1.15;word-break:break-word}
+  .card-sub{font-size:.86rem;color:var(--mut);margin-top:.2rem}
+  .guild-tag{flex-shrink:0;padding:.25rem .6rem;border-radius:6px;background:var(--gold);color:#111;font:800 .82rem Kanit,sans-serif;font-style:italic}
+
+  .info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem .9rem;font-size:.93rem}
+  .info-item small{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
+  .info-item strong{color:#fff;word-break:break-word}
+  .info-item.full{grid-column:1/-1}
+
+  .card-actions{display:grid;grid-template-columns:1.2fr 1fr auto;gap:.55rem;padding-top:.4rem}
+  .card-actions .btn{padding:.6rem .75rem;font-size:.88rem}
+
+  .empty{grid-column:1/-1;text-align:center;padding:3.5rem 1.5rem;border:1px dashed rgba(255,184,0,.35);border-radius:10px;color:var(--mut)}
+
+  .toast{position:fixed;left:50%;bottom:24px;z-index:30;max-width:90vw;padding:.85rem 1.4rem;border-radius:8px;
+    background:var(--gold);color:#111;font-weight:700;transform:translate(-50%,160%);transition:transform .3s}
+  .toast.on{transform:translate(-50%,0)}
+
+  @media(max-width:760px){
+    .toolbar{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    .card-actions{grid-template-columns:1fr 1fr}
+    .card-actions .del{grid-column:1/-1}
+  }
+</style>
+</head>
+<body>
+
+<!-- TELA DE LOGIN -->
+<section class="login-wrap" id="tela-login">
+  <form class="login-box" id="form-login">
+    <h1>Painel RX E-Sports</h1>
+    <p>Entre com o login da liderança para visualizar e copiar as fichas de recrutamento.</p>
+    <label class="field">
+      <span>E-mail</span>
+      <input type="email" id="email" required autocomplete="email" placeholder="lider@rxesports.com">
+    </label>
+    <label class="field">
+      <span>Senha</span>
+      <input type="password" id="senha" required autocomplete="current-password" placeholder="••••••••">
+    </label>
+    <button type="submit" class="btn full" id="btn-entrar">Entrar no painel</button>
+    <p class="erro-login" id="erro-login" aria-live="polite"></p>
+  </form>
+</section>
+
+<!-- PAINEL PRINCIPAL -->
+<div id="tela-painel" class="hidden">
+  <header class="topbar">
+    <div class="brand">
+      <img src="img/RX06.jpeg" alt="" onerror="this.style.display='none'">
+      <span>Recrutamento RX</span>
+      <span class="badge" id="contador">0 fichas</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn ghost" id="btn-atualizar">Atualizar</button>
+      <button type="button" class="btn del" id="btn-sair">Sair</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <input type="search" id="busca" placeholder="Buscar por nick, nome, ID ou WhatsApp...">
+      <select id="filtro-guilda">
+        <option value="">Todas as guildas</option>
+      </select>
+      <select id="filtro-foco">
+        <option value="">Todos os focos</option>
+        <option value="Honras">Honras</option>
+        <option value="Rank/Competitivo">Rank/Competitivo</option>
+        <option value="Casual">Casual</option>
+        <option value="Guilda full PRIME8">Guilda full PRIME8</option>
+      </select>
+    </div>
+
+    <section class="cards" id="lista"></section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://squqhtfddbjcioelbxil.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_EXmpeGNaRXg2pSHBWaZBYg_E_wQmZ4m';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const aviso = msg => {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => t.classList.remove('on'), 3200);
+  };
+
+  let fichas = [];
+
+  function formatarData(iso) {
+    if (!iso) return '-';
+    return new Date(iso).toLocaleString('pt-BR', {
+      day: '2-digit', month: '2-digit', year: '2-digit',
+      hour: '2-digit', minute: '2-digit'
+    });
+  }
+
+  function montarTextoWhatsApp(f) {
+    return [
+      `🦁 *NOVA FICHA — RX E-SPORTS ${f.guilda_id || '06'}*`,
+      ``,
+      `👤 *Nome:* ${f.nome} (${f.idade} anos)`,
+      `🎮 *Nick:* ${f.nick}`,
+      `🆔 *ID:* ${f.uid}`,
+      `⭐ *Level:* ${f.level} | *Patente:* ${f.patente}`,
+      `🔥 *Honras semanais:* ${f.honras}`,
+      `📱 *Plataforma:* ${f.plataforma}`,
+      `🎯 *Foco:* ${f.foco}`,
+      `🔁 *Já foi RX?* ${f.ja_foi_rx}`,
+      `🏷️ *Coloca TAG em 24h?* ${f.coloca_tag}`,
+      `📞 *WhatsApp:* ${f.whatsapp}`,
+      `📅 *Enviado em:* ${formatarData(f.criado_em)}`
+    ].join('\n');
+  }
+
+  async function copiarTexto(texto) {
+    try {
+      await navigator.clipboard.writeText(texto);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = texto;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    aviso('Ficha copiada! É só colar no WhatsApp.');
+  }
+
+  function atualizarFiltroGuildas() {
+    const sel = $('#filtro-guilda');
+    const atual = sel.value;
+    const guildas = [...new Set(fichas.map(f => f.guilda_id).filter(Boolean))].sort();
+    sel.innerHTML = '<option value="">Todas as guildas</option>' +
+      guildas.map(g => `<option value="${esc(g)}">RX ${esc(g)}</option>`).join('');
+    if (guildas.includes(atual)) sel.value = atual;
+  }
+
+  function renderizar() {
+    const termo = $('#busca').value.trim().toLowerCase();
+    const guilda = $('#filtro-guilda').value;
+    const foco = $('#filtro-foco').value;
+
+    const filtradas = fichas.filter(f => {
+      if (guilda && f.guilda_id !== guilda) return false;
+      if (foco && f.foco !== foco) return false;
+      if (termo) {
+        const alvo = `${f.nome} ${f.nick} ${f.uid} ${f.whatsapp} ${f.patente}`.toLowerCase();
+        if (!alvo.includes(termo)) return false;
+      }
+      return true;
+    });
+
+    $('#contador').textContent = `${filtradas.length} ${filtradas.length === 1 ? 'ficha' : 'fichas'}`;
+
+    if (!filtradas.length) {
+      $('#lista').innerHTML = '<div class="empty">Nenhuma inscrição encontrada com esses filtros.</div>';
+      return;
+    }
+
+    $('#lista').innerHTML = filtradas.map(f => {
+      const tel = String(f.whatsapp || '').replace(/\D/g, '');
+      const msgOi = encodeURIComponent(`Salve ${f.nome}! Recebemos sua inscrição na RX E-Sports ${f.guilda_id || '06'} (nick: ${f.nick}). Vamos seguir com seu recrutamento?`);
+      return `
+        <article class="card" data-id="${f.id}">
+          <div>
+            <div class="card-head">
+              <div>
+                <h2 class="card-nick">${esc(f.nick)}</h2>
+                <p class="card-sub">${esc(f.nome)} · ${esc(f.idade)} anos · ${esc(formatarData(f.criado_em))}</p>
+              </div>
+              <span class="guild-tag">RX ${esc(f.guilda_id || '06')}</span>
+            </div>
+
+            <div class="info-grid" style="margin-top:.9rem">
+              <div class="info-item"><small>ID da conta</small><strong>${esc(f.uid)}</strong></div>
+              <div class="info-item"><small>Level / Patente</small><strong>Nv. ${esc(f.level)} · ${esc(f.patente)}</strong></div>
+              <div class="info-item"><small>Honras semanais</small><strong>${esc(f.honras)}</strong></div>
+              <div class="info-item"><small>Plataforma</small><strong>${esc(f.plataforma)}</strong></div>
+              <div class="info-item full"><small>Foco escolhido</small><strong>${esc(f.foco)}</strong></div>
+              <div class="info-item"><small>Já foi RX?</small><strong>${esc(f.ja_foi_rx)}</strong></div>
+              <div class="info-item"><small>TAG em 24h?</small><strong>${esc(f.coloca_tag)}</strong></div>
+              <div class="info-item full"><small>WhatsApp</small><strong>${esc(f.whatsapp)}</strong></div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="btn" data-acao="copiar" data-id="${f.id}">Copiar ficha</button>
+            <a class="btn wpp" href="https://wa.me/${tel}?text=${msgOi}" target="_blank" rel="noopener">WhatsApp</a>
+            <button type="button" class="btn del" data-acao="apagar" data-id="${f.id}" title="Apagar ficha">Apagar</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  async function carregarFichas() {
+    $('#lista').innerHTML = '<div class="empty">Carregando inscrições...</div>';
+    const { data, error } = await db
+      .from('inscricoes')
+      .select('*')
+      .order('criado_em', { ascending: false });
+
+    if (error) {
+      console.error(error);
+      $('#lista').innerHTML = '<div class="empty">Erro ao carregar fichas. Verifique sua conexão ou permissões.</div>';
+      aviso('Erro ao carregar inscrições.');
+      return;
+    }
+
+    fichas = data || [];
+    atualizarFiltroGuildas();
+    renderizar();
+  }
+
+  function mostrarPainel(logado) {
+    $('#tela-login').classList.toggle('hidden', logado);
+    $('#tela-painel').classList.toggle('hidden', !logado);
+    if (logado) carregarFichas();
+  }
+
+  // Login
+  $('#form-login').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('#btn-entrar');
+    const erroEl = $('#erro-login');
+    btn.disabled = true;
+    btn.textContent = 'Entrando...';
+    erroEl.textContent = '';
+
+    const { error } = await db.auth.signInWithPassword({
+      email: $('#email').value.trim(),
+      password: $('#senha').value
+    });
+
+    if (error) {
+      erroEl.textContent = 'E-mail ou senha inválidos.';
+    } else {
+      $('#senha').value = '';
+      mostrarPainel(true);
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Entrar no painel';
+  });
+
+  // Ações nos cards (copiar / apagar)
+  $('#lista').addEventListener('click', async e => {
+    const btn = e.target.closest('[data-acao]');
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    const ficha = fichas.find(f => f.id === id);
+    if (!ficha) return;
+
+    if (btn.dataset.acao === 'copiar') {
+      copiarTexto(montarTextoWhatsApp(ficha));
+    }
+
+    if (btn.dataset.acao === 'apagar') {
+      if (!confirm(`Apagar a ficha de ${ficha.nick} (${ficha.nome})?`)) return;
+      const { error } = await db.from('inscricoes').delete().eq('id', id);
+      if (error) {
+        console.error(error);
+        aviso('Erro ao apagar ficha.');
+      } else {
+        fichas = fichas.filter(f => f.id !== id);
+        renderizar();
+        aviso('Ficha apagada.');
+      }
+    }
+  });
+
+  // Filtros e botões do topo
+  $('#busca').addEventListener('input', renderizar);
+  $('#filtro-guilda').addEventListener('change', renderizar);
+  $('#filtro-foco').addEventListener('change', renderizar);
+  $('#btn-atualizar').addEventListener('click', carregarFichas);
+  $('#btn-sair').addEventListener('click', async () => {
+    await db.auth.signOut();
+    fichas = [];
+    mostrarPainel(false);
+  });
+
+  // Verifica se já está logado ao abrir a página
+  db.auth.getSession().then(({ data }) => mostrarPainel(Boolean(data.session)));
+</script>
+</body>
+</html>
