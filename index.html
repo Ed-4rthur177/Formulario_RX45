@@ -140,10 +140,105 @@
   </section>
   <section class="sec"><h2>Vantagens da guilda</h2><div class="grid" id="vantagens"></div></section>
   <section class="sec"><h2>Como entrar</h2><ol class="steps" id="passos"></ol></section>
-  <section class="cta"><h2>Sua vaga está esperando</h2><p>Preencha o formulário e aguarde a sua adesão à guilda.</p><a class="btn" data-form href="#">Entrar na RX 06</a></section>
+  <section class="sec form-sec" id="formulario">
+    <h2>Formulário RX E-Sports</h2>
+    <p class="form-sub">Preencha seus dados abaixo e aguarde o contato da liderança.</p>
+
+    <form id="form-rx" class="rx-form">
+      <div class="form-grid">
+        <label class="field">
+          <span>Nome / Apelido</span>
+          <input type="text" name="nome" required placeholder="Ex: Arthur">
+        </label>
+
+        <label class="field">
+          <span>Idade</span>
+          <input type="number" name="idade" min="10" max="80" required placeholder="Ex: 17">
+        </label>
+
+        <label class="field">
+          <span>Nick no Free Fire</span>
+          <input type="text" name="nick" required placeholder="Ex: RXㅤARTHUR">
+        </label>
+
+        <label class="field">
+          <span>ID da conta</span>
+          <input type="text" name="uid" inputmode="numeric" required placeholder="Ex: 1234567890">
+        </label>
+
+        <label class="field">
+          <span>Level da conta</span>
+          <input type="number" name="level" min="1" max="100" required placeholder="Ex: 68">
+        </label>
+
+        <label class="field">
+          <span>Patente atual</span>
+          <input type="text" name="patente" required placeholder="Ex: Mestre / Elite">
+        </label>
+
+        <label class="field">
+          <span>Honras semanais</span>
+          <input type="number" name="honras" min="0" required placeholder="Ex: 2500">
+        </label>
+
+        <label class="field">
+          <span>WhatsApp (com DDD)</span>
+          <div class="phone-wrap">
+            <span class="phone-prefix">+55</span>
+            <input type="tel" name="whatsapp" required placeholder="11 99999-9999">
+          </div>
+        </label>
+      </div>
+
+      <fieldset class="choice-group">
+        <legend>Plataforma</legend>
+        <div class="choices">
+          <label class="chip"><input type="radio" name="plataforma" value="Mobile" required><span>Mobile</span></label>
+          <label class="chip"><input type="radio" name="plataforma" value="Emulador"><span>Emulador</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="choice-group">
+        <legend>Escolha seu foco</legend>
+        <div class="choices">
+          <label class="chip"><input type="radio" name="foco" value="Honras" required><span>Honras</span></label>
+          <label class="chip"><input type="radio" name="foco" value="Rank/Competitivo"><span>Rank/Competitivo</span></label>
+          <label class="chip"><input type="radio" name="foco" value="Casual"><span>Casual</span></label>
+          <label class="chip"><input type="radio" name="foco" value="Guilda full PRIME8"><span>Guilda full PRIME8</span></label>
+        </div>
+      </fieldset>
+
+      <div class="form-grid">
+        <fieldset class="choice-group">
+          <legend>Já foi RX?</legend>
+          <div class="choices">
+            <label class="chip"><input type="radio" name="jaFoiRx" value="Sim" required><span>Sim</span></label>
+            <label class="chip"><input type="radio" name="jaFoiRx" value="Não"><span>Não</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="choice-group">
+          <legend>Coloca TAG RX em 24h?</legend>
+          <div class="choices">
+            <label class="chip"><input type="radio" name="colocaTag" value="Sim" required><span>Sim</span></label>
+            <label class="chip"><input type="radio" name="colocaTag" value="Não"><span>Não</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="tag-alert">
+        <strong>TAG OBRIGATÓRIA: <code>RXㅤseunick</code></strong>
+        <span>Preencha todos os campos corretamente e aguarde o contato da liderança.</span>
+      </div>
+
+      <button type="submit" class="btn submit-btn" id="btn-enviar">Enviar inscrição</button>
+      <p class="form-status" id="form-status" aria-live="polite"></p>
+    </form>
+  </section>
 </main>
 <footer>RX E-Sports 06 · Guilda de Free Fire</footer>
 <div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>
 </html>
