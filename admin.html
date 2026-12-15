@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Painel da Liderança | RX E-Sports</title>
-<link rel="icon" type="image/jpeg" href="img/RX06.jpeg">
+<link rel="icon" type="image/jpeg" href="img/RX33.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Kanit:ital,wght@1,800&display=swap" rel="stylesheet">
@@ -146,7 +146,7 @@
 <div id="tela-painel" class="hidden">
   <header class="topbar">
     <div class="brand">
-      <img src="img/RX06.jpeg" alt="" onerror="this.style.display='none'">
+      <img src="img/RX33.jpeg" alt="" onerror="this.style.display='none'">
       <span>Recrutamento RX</span>
       <span class="badge" id="contador">0 fichas</span>
       <span class="badge ok" id="contador-contratados">0 contratados</span>
@@ -288,7 +288,7 @@
       const contratado = Boolean(f.contratado);
       const obs = f.observacao || '';
       const tel = String(f.whatsapp || '').replace(/\D/g, '');
-      const msgOi = encodeURIComponent(`Salve ${f.nome}! Recebemos sua inscrição na RX E-Sports ${f.guilda_id || '06'} (nick: ${f.nick}). Vamos seguir com seu recrutamento?`);
+      const msgOi = encodeURIComponent(`Salve ${f.nome}! Recebemos sua inscrição na RX E-Sports ${f.guilda_id || '33'} (nick: ${f.nick}). Vamos seguir com seu recrutamento?`);
       return `
         <article class="card ${contratado ? 'is-contratado' : ''}" data-id="${f.id}">
           <div>
@@ -297,7 +297,7 @@
                 <h2 class="card-nick">${esc(f.nick)}</h2>
                 <p class="card-sub">${esc(f.nome)} · ${esc(f.idade)} anos · ${esc(formatarData(f.criado_em))}</p>
               </div>
-              <span class="guild-tag">RX ${esc(f.guilda_id || '06')}</span>
+              <span class="guild-tag">RX ${esc(f.guilda_id || '33')}</span>
             </div>
 
             <button
