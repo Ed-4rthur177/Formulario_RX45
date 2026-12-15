@@ -101,43 +101,7 @@ function tilt(el, max, area = el) {
       lion.classList.add('blink');
       setTimeout(() => lion.classList.remove('blink'), 150);
     }
-    setTimeout(autoBlink, 3000 + Math.rando<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Painel da Liderança | RX E-Sports</title>
-<link rel="icon" type="image/jpeg" href="img/RX06.jpeg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Kanit:ital,wght@1,800&display=swap" rel="stylesheet">
-<style>
-  :root{--gold:#ffb800;--gold2:#ffd84d;--deep:#8a5a00;--mut:#b8b8b8;--bg:#070707;--card:#12100a;--red:#ff4d4d;--green:#25d366}
-  *{box-sizing:border-box;margin:0}
-  body{min-height:100vh;background:radial-gradient(ellipse at 80% 0,#2b2000,transparent 50%),var(--bg);color:#fff;font:500 1rem/1.5 Barlow,'Segoe UI',sans-serif}
-  h1,h2,h3,.brand,.btn{font-family:Kanit,Impact,sans-serif;font-style:italic;font-weight:800}
-
-  /* Login */
-  .login-wrap{min-height:100vh;display:grid;place-items:center;padding:1.5rem}
-  .login-box{width:100%;max-width:410px;padding:2.2rem 1.8rem;border:1.5px solid rgba(255,184,0,.45);border-radius:12px;
-    background:linear-gradient(160deg,#181408,#070707);box-shadow:0 24px 55px rgba(0,0,0,.8)}
-  .login-box h1{font-size:1.9rem;text-transform:uppercase;margin-bottom:.3rem;color:var(--gold2)}
-  .login-box p{color:var(--mut);margin-bottom:1.5rem;font-size:.95rem}
-  .field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
-  .field span{font-size:.9rem;font-weight:700;color:var(--gold2)}
-  .field input,.toolbar input,.toolbar select{padding:.75rem .95rem;border:1px solid rgba(255,184,0,.35);border-radius:8px;
-    background:#0d0d0d;color:#fff;font:500 1rem Barlow,'Segoe UI',sans-serif}
-  .field input:focus,.toolbar input:focus,.toolbar select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,184,0,.18)}
-  .erro-login{margin-top:.9rem;color:var(--red);font-size:.92rem;font-weight:600;min-height:1.3em;text-align:center}
-
-  /* Botões */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.75rem 1.35rem;border:0;border-radius:8px;cursor:pointer;
-    text-decoration:none;font-size:.98rem;color:#111;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#e58c00);
-    box-shadow:0 4px 0 var(--deep);transition:transform .15s,opacity .2s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
-m() * 3000);
+    setTimeout(autoBlink, 3000 + Math.random() * 3000);
   }
   setTimeout(autoBlink, 2500);
 
@@ -204,8 +168,8 @@ const SUPABASE_URL = 'https://squqhtfddbjcioelbxil.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_EXmpeGNaRXg2pSHBWaZBYg_E_wQmZ4m';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// lê ?guilda=XX na URL (se não houver, usa '06' como padrão)
-const guildaAtual = new URLSearchParams(window.location.search).get('guilda') || '06';
+// lê ?guilda=XX na URL (se não houver, usa '33' como padrão)
+const guildaAtual = new URLSearchParams(window.location.search).get('guilda') || '33';
 
 // faz todos os botões do site rolarem até o formulário interno
 document.querySelectorAll('[data-form]').forEach(a => {
