@@ -270,3 +270,10 @@ footer{padding:2rem;text-align:center;color:var(--mut);border-top:1px solid rgba
   .form-tabs { grid-template-columns: 1fr; }
   .guild-id-box { width: 100%; }
 }
+
+/* Centraliza os botões no celular acompanhando o texto */
+@media (max-width: 860px) {
+  .hero-actions {
+    align-items: center;
+  }
+}
