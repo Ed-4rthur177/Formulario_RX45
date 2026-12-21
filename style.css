@@ -273,7 +273,46 @@ footer{padding:2rem;text-align:center;color:var(--mut);border-top:1px solid rgba
 
 /* Centraliza os botões no celular acompanhando o texto */
 @media (max-width: 860px) {
+ .hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0;
+   
+}
+
+  .guild-id-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  margin: 0;
+  padding: .62rem .95rem;
+  border-radius: 10px;
+  background: rgba(255, 184, 0, .09);
+  border: 1.5px solid rgba(255, 184, 0, .45);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+  max-width: 100%;
+ }
+}
+@media (min-width: 861px) {
+  .hero {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 7rem clamp(2rem, 6.5vw, 5rem) 3rem;
+    grid-template-columns: 1.18fr .82fr;
+  }
+
   .hero-actions {
+    flex-direction: row;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .hero-actions .btn {
+    padding: .95rem 1.75rem;
+    white-space: nowrap;
   }
 }
