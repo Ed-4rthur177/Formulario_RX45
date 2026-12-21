@@ -166,3 +166,98 @@ footer{padding:2rem;text-align:center;color:var(--mut);border-top:1px solid rgba
 .form-status{margin-top:1rem;text-align:center;font-weight:600;color:var(--gold2);min-height:1.4em}
 
 @media(max-width:680px){.form-grid{grid-template-columns:1fr}.rx-form{padding:1.6rem 1.2rem}}
+
+/* Caixa do ID da guilda com botão copiar */
+.guild-id-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1.4rem;
+  padding: .75rem 1rem;
+  border-radius: 10px;
+  background: rgba(255, 184, 0, .09);
+  border: 1.5px solid rgba(255, 184, 0, .45);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+  max-width: 100%;
+}
+.guild-id-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.guild-id-info small {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #cfcfcf;
+}
+.guild-id-info strong {
+  font-family: Kanit, Impact, sans-serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  letter-spacing: 1px;
+  color: #ffd84d;
+}
+.btn-copy-id {
+  padding: .55rem 1rem;
+  border: 0;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #ffd84d, #ffb800);
+  color: #111;
+  font: 800 .88rem Kanit, Impact, sans-serif;
+  font-style: italic;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .15s, filter .2s;
+  white-space: nowrap;
+}
+.btn-copy-id:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+/* Abas de escolha de formulário */
+.form-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .8rem;
+  max-width: 680px;
+  margin: 0 auto 1.6rem;
+}
+.form-tab {
+  padding: .95rem 1.1rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 184, 0, .35);
+  background: rgba(20, 17, 10, .85);
+  color: #d8d8d8;
+  font: 800 1.02rem Kanit, Impact, sans-serif;
+  font-style: italic;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .2s;
+}
+.form-tab:hover {
+  border-color: #ffb800;
+  color: #ffd84d;
+}
+.form-tab.active {
+  background: linear-gradient(135deg, #ffd84d, #ffb800 55%, #e58c00);
+  border-color: #ffd84d;
+  color: #111;
+  box-shadow: 0 6px 20px rgba(255, 184, 0, .3);
+}
+.form-tab.tab-gg.active {
+  background: linear-gradient(135deg, #ff7043, #ff3d00);
+  border-color: #ff8a65;
+  color: #fff;
+  box-shadow: 0 6px 22px rgba(255, 61, 0, .35);
+}
+.hidden-form {
+  display: none !important;
+}
+
+@media (max-width: 560px) {
+  .form-tabs { grid-template-columns: 1fr; }
+  .guild-id-box { width: 100%; }
+}
