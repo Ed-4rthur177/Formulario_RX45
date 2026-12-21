@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Painel da Liderança | RX E-Sports</title>
-<link rel="icon" type="image/jpeg" href="img/RX33.jpeg">
+<link rel="icon" type="image/jpeg" href="img/RX06.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Kanit:ital,wght@1,800&display=swap" rel="stylesheet">
 <style>
-  :root{--gold:#ffb800;--gold2:#ffd84d;--deep:#8a5a00;--mut:#b8b8b8;--bg:#070707;--card:#12100a;--red:#ff4d4d;--green:#25d366}
+  :root{--gold:#ffb800;--gold2:#ffd84d;--deep:#8a5a00;--mut:#b8b8b8;--bg:#070707;--card:#12100a;--red:#ff4d4d;--green:#25d366;--gg:#ff5722}
   *{box-sizing:border-box;margin:0}
   body{min-height:100vh;background:radial-gradient(ellipse at 80% 0,#2b2000,transparent 50%),var(--bg);color:#fff;font:500 1rem/1.5 Barlow,'Segoe UI',sans-serif}
   h1,h2,h3,.brand,.btn{font-family:Kanit,Impact,sans-serif;font-style:italic;font-weight:800}
@@ -55,16 +55,21 @@
   .top-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 
   .wrap{max-width:1280px;margin:0 auto;padding:1.8rem 5vw 4rem}
-  .toolbar{display:grid;grid-template-columns:1.6fr .8fr .9fr .9fr;gap:.9rem;margin-bottom:1.8rem}
+  .toolbar{display:grid;grid-template-columns:1.5fr .95fr .85fr .8fr .9fr;gap:.85rem;margin-bottom:1.8rem}
 
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.3rem}
   .card{display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem;padding:1.35rem;border-radius:10px;
     background:linear-gradient(160deg,#17140b,#0b0b0b);border:1px solid rgba(255,184,0,.35);box-shadow:0 16px 34px rgba(0,0,0,.6);transition:border-color .25s,box-shadow .25s}
+  .card.is-gg{border-color:rgba(255,87,34,.55);background:linear-gradient(160deg,#1d110d,#0b0b0b)}
   .card.is-contratado{border-color:rgba(37,211,102,.65);box-shadow:0 16px 34px rgba(0,0,0,.6),0 0 22px rgba(37,211,102,.12)}
   .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;border-bottom:1px solid rgba(255,184,0,.2);padding-bottom:.8rem}
   .card-nick{font-size:1.35rem;color:var(--gold2);line-height:1.15;word-break:break-word}
   .card-sub{font-size:.86rem;color:var(--mut);margin-top:.2rem}
-  .guild-tag{flex-shrink:0;padding:.25rem .6rem;border-radius:6px;background:var(--gold);color:#111;font:800 .82rem Kanit,sans-serif;font-style:italic}
+  .head-tags{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;flex-shrink:0}
+  .guild-tag{padding:.22rem .6rem;border-radius:6px;background:var(--gold);color:#111;font:800 .8rem Kanit,sans-serif;font-style:italic}
+  .tipo-tag{padding:.18rem .55rem;border-radius:6px;font:700 .72rem Barlow,sans-serif;text-transform:uppercase;letter-spacing:.3px}
+  .tipo-tag.gg{background:rgba(255,87,34,.2);border:1px solid rgba(255,87,34,.65);color:#ff9e80}
+  .tipo-tag.geral{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#d0d0d0}
 
   /* Botão Check / Des-check de Status */
   .status-toggle{display:flex;align-items:center;justify-content:space-between;gap:.8rem;width:100%;padding:.65rem .9rem;margin-top:.85rem;
@@ -86,6 +91,7 @@
   .info-item small{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
   .info-item strong{color:#fff;word-break:break-word}
   .info-item.full{grid-column:1/-1}
+  .info-item.destaque strong{color:#ffab91}
 
   /* Observação interna */
   .obs-box{margin-top:1rem;padding-top:.9rem;border-top:1px solid rgba(255,184,0,.18)}
@@ -110,7 +116,7 @@
     background:var(--gold);color:#111;font-weight:700;transform:translate(-50%,160%);transition:transform .3s}
   .toast.on{transform:translate(-50%,0)}
 
-  @media(max-width:860px){
+  @media(max-width:980px){
     .toolbar{grid-template-columns:1fr 1fr}
     .toolbar input{grid-column:1/-1}
   }
@@ -146,7 +152,7 @@
 <div id="tela-painel" class="hidden">
   <header class="topbar">
     <div class="brand">
-      <img src="img/RX33.jpeg" alt="" onerror="this.style.display='none'">
+      <img src="img/RX06.jpeg" alt="" onerror="this.style.display='none'">
       <span>Recrutamento RX</span>
       <span class="badge" id="contador">0 fichas</span>
       <span class="badge ok" id="contador-contratados">0 contratados</span>
@@ -159,7 +165,12 @@
 
   <main class="wrap">
     <div class="toolbar">
-      <input type="search" id="busca" placeholder="Buscar por nick, nome, ID, WhatsApp ou observação...">
+      <input type="search" id="busca" placeholder="Buscar por nick, nome, ID, função GG, WhatsApp ou nota...">
+      <select id="filtro-tipo">
+        <option value="">Todas as categorias</option>
+        <option value="Guerra de Guildas">⚔️ Guerra de Guildas</option>
+        <option value="Geral">Inscrição Geral</option>
+      </select>
       <select id="filtro-status">
         <option value="">Todos os status</option>
         <option value="nao">Ainda não contratado</option>
@@ -170,6 +181,7 @@
       </select>
       <select id="filtro-foco">
         <option value="">Todos os focos</option>
+        <option value="Guerra de Guildas">Guerra de Guildas</option>
         <option value="Honras">Honras</option>
         <option value="Rank/Competitivo">Rank/Competitivo</option>
         <option value="Casual">Casual</option>
@@ -211,6 +223,37 @@
 
   function montarTextoWhatsApp(f) {
     const statusTxt = f.contratado ? '✅ Contratado' : '⏳ Ainda não contratado';
+    const isGG = f.tipo_inscricao === 'Guerra de Guildas';
+
+    if (isGG) {
+      const linhas = [
+        `📋 *FICHA DE RECRUTAMENTO - GUERRA DE GUILDAS (RX-ESPORTS ${f.guilda_id || '33'})* 🎮`,
+        `📌 *Status:* ${statusTxt}`,
+        ``,
+        `🥇 *NOME:* ${f.nome}`,
+        `🥈 *IDADE:* ${f.idade} anos`,
+        `🥉 *NICK:* ${f.nick}`,
+        `🆔 *ID:* ${f.uid}`,
+        `⬆️ *LEVEL:* ${f.level}`,
+        `📱 *WHATSAPP:* ${f.whatsapp}`,
+        `🧮 *QUANTIDADE HONRAS SEMANAIS:* ${f.honras}`,
+        ``,
+        `⚔️ *FUNÇÃO:* ${f.funcao_gg || '-'}`,
+        `🛡️ *PONTOS EM MÉDIA NA GG:* ${f.pontos_gg || '-'}`,
+        ``,
+        `📈 *DISPONIBILIDADE:*`,
+        `📌 *SEXTA-FEIRA (19:00 às 22:00):* ${f.disp_sexta || '-'}`,
+        `📌 *SÁBADO (16:00 às 22:00):* ${f.disp_sabado || '-'}`,
+        ``,
+        `⚠️ *Prazo de troca nick com TAG:* 15 dias`,
+        `📅 *Enviado em:* ${formatarData(f.criado_em)}`
+      ];
+      if (f.observacao && f.observacao.trim()) {
+        linhas.push(`📝 *Obs. interna:* ${f.observacao.trim()}`);
+      }
+      return linhas.join('\n');
+    }
+
     const linhas = [
       `🦁 *NOVA FICHA — RX E-SPORTS ${f.guilda_id || '33'}*`,
       `📌 *Status:* ${statusTxt}`,
@@ -218,12 +261,12 @@
       `👤 *Nome:* ${f.nome} (${f.idade} anos)`,
       `🎮 *Nick:* ${f.nick}`,
       `🆔 *ID:* ${f.uid}`,
-      `⭐ *Level:* ${f.level} | *Patente:* ${f.patente}`,
+      `⭐ *Level:* ${f.level} | *Patente:* ${f.patente || '-'}`,
       `🔥 *Honras semanais:* ${f.honras}`,
-      `📱 *Plataforma:* ${f.plataforma}`,
-      `🎯 *Foco:* ${f.foco}`,
-      `🔁 *Já foi RX?* ${f.ja_foi_rx}`,
-      `🏷️ *Coloca TAG em 24h?* ${f.coloca_tag}`,
+      `📱 *Plataforma:* ${f.plataforma || '-'}`,
+      `🎯 *Foco:* ${f.foco || '-'}`,
+      `🔁 *Já foi RX?* ${f.ja_foi_rx || '-'}`,
+      `🏷️ *Coloca TAG em 24h?* ${f.coloca_tag || '-'}`,
       `📞 *WhatsApp:* ${f.whatsapp}`,
       `📅 *Enviado em:* ${formatarData(f.criado_em)}`
     ];
@@ -250,7 +293,7 @@
   function atualizarFiltroGuildas() {
     const sel = $('#filtro-guilda');
     const atual = sel.value;
-    const guildas = [...new Set(fichas.map(f => f.guilda_id).filter(Boolean))].sort();
+    const guildas = [...new Set(['33', ...fichas.map(f => f.guilda_id).filter(Boolean)])].sort();
     sel.innerHTML = '<option value="">Todas as guildas</option>' +
       guildas.map(g => `<option value="${esc(g)}">RX ${esc(g)}</option>`).join('');
     if (guildas.includes(atual)) sel.value = atual;
@@ -258,18 +301,21 @@
 
   function renderizar() {
     const termo = $('#busca').value.trim().toLowerCase();
+    const tipoFiltro = $('#filtro-tipo').value;
     const status = $('#filtro-status').value;
     const guilda = $('#filtro-guilda').value;
     const foco = $('#filtro-foco').value;
 
     const filtradas = fichas.filter(f => {
       const isContratado = Boolean(f.contratado);
+      const tipoFicha = f.tipo_inscricao || 'Geral';
+      if (tipoFiltro && tipoFicha !== tipoFiltro) return false;
       if (status === 'sim' && !isContratado) return false;
       if (status === 'nao' && isContratado) return false;
       if (guilda && f.guilda_id !== guilda) return false;
       if (foco && f.foco !== foco) return false;
       if (termo) {
-        const alvo = `${f.nome} ${f.nick} ${f.uid} ${f.whatsapp} ${f.patente} ${f.observacao || ''}`.toLowerCase();
+        const alvo = `${f.nome} ${f.nick} ${f.uid} ${f.whatsapp} ${f.patente || ''} ${f.funcao_gg || ''} ${f.pontos_gg || ''} ${tipoFicha} ${f.observacao || ''}`.toLowerCase();
         if (!alvo.includes(termo)) return false;
       }
       return true;
@@ -286,18 +332,47 @@
 
     $('#lista').innerHTML = filtradas.map(f => {
       const contratado = Boolean(f.contratado);
+      const isGG = f.tipo_inscricao === 'Guerra de Guildas';
       const obs = f.observacao || '';
       const tel = String(f.whatsapp || '').replace(/\D/g, '');
-      const msgOi = encodeURIComponent(`Salve ${f.nome}! Recebemos sua inscrição na RX E-Sports ${f.guilda_id || '33'} (nick: ${f.nick}). Vamos seguir com seu recrutamento?`);
+      const textoConvite = isGG
+        ? `Salve ${f.nome}! Recebemos sua ficha para a Guerra de Guildas da RX E-Sports ${f.guilda_id || '33'} (nick: ${f.nick} | função: ${f.funcao_gg || '-'}). Vamos seguir com seu teste/recrutamento?`
+        : `Salve ${f.nome}! Recebemos sua inscrição na RX E-Sports ${f.guilda_id || '33'} (nick: ${f.nick}). Vamos seguir com seu recrutamento?`;
+      const msgOi = encodeURIComponent(textoConvite);
+
+      const detalhesHtml = isGG ? `
+        <div class="info-item"><small>ID da conta</small><strong>${esc(f.uid)}</strong></div>
+        <div class="info-item"><small>Level</small><strong>Nv. ${esc(f.level)}</strong></div>
+        <div class="info-item destaque"><small>⚔️ Função GG</small><strong>${esc(f.funcao_gg || '-')}</strong></div>
+        <div class="info-item destaque"><small>🛡️ Média pontos GG</small><strong>${esc(f.pontos_gg || '-')}</strong></div>
+        <div class="info-item"><small>Honras semanais</small><strong>${esc(f.honras)}</strong></div>
+        <div class="info-item"><small>Prazo TAG</small><strong>15 dias</strong></div>
+        <div class="info-item"><small>Sexta (19h–22h)</small><strong>${esc(f.disp_sexta || '-')}</strong></div>
+        <div class="info-item"><small>Sábado (16h–22h)</small><strong>${esc(f.disp_sabado || '-')}</strong></div>
+        <div class="info-item full"><small>WhatsApp</small><strong>${esc(f.whatsapp)}</strong></div>
+      ` : `
+        <div class="info-item"><small>ID da conta</small><strong>${esc(f.uid)}</strong></div>
+        <div class="info-item"><small>Level / Patente</small><strong>Nv. ${esc(f.level)} · ${esc(f.patente || '-')}</strong></div>
+        <div class="info-item"><small>Honras semanais</small><strong>${esc(f.honras)}</strong></div>
+        <div class="info-item"><small>Plataforma</small><strong>${esc(f.plataforma || '-')}</strong></div>
+        <div class="info-item full"><small>Foco escolhido</small><strong>${esc(f.foco || '-')}</strong></div>
+        <div class="info-item"><small>Já foi RX?</small><strong>${esc(f.ja_foi_rx || '-')}</strong></div>
+        <div class="info-item"><small>TAG em 24h?</small><strong>${esc(f.coloca_tag || '-')}</strong></div>
+        <div class="info-item full"><small>WhatsApp</small><strong>${esc(f.whatsapp)}</strong></div>
+      `;
+
       return `
-        <article class="card ${contratado ? 'is-contratado' : ''}" data-id="${f.id}">
+        <article class="card ${isGG ? 'is-gg' : ''} ${contratado ? 'is-contratado' : ''}" data-id="${f.id}">
           <div>
             <div class="card-head">
               <div>
                 <h2 class="card-nick">${esc(f.nick)}</h2>
                 <p class="card-sub">${esc(f.nome)} · ${esc(f.idade)} anos · ${esc(formatarData(f.criado_em))}</p>
               </div>
-              <span class="guild-tag">RX ${esc(f.guilda_id || '33')}</span>
+              <div class="head-tags">
+                <span class="guild-tag">RX ${esc(f.guilda_id || '33')}</span>
+                <span class="tipo-tag ${isGG ? 'gg' : 'geral'}">${isGG ? '⚔️ Guerra de Guildas' : 'Geral'}</span>
+              </div>
             </div>
 
             <button
@@ -315,14 +390,7 @@
             </button>
 
             <div class="info-grid" style="margin-top:.9rem">
-              <div class="info-item"><small>ID da conta</small><strong>${esc(f.uid)}</strong></div>
-              <div class="info-item"><small>Level / Patente</small><strong>Nv. ${esc(f.level)} · ${esc(f.patente)}</strong></div>
-              <div class="info-item"><small>Honras semanais</small><strong>${esc(f.honras)}</strong></div>
-              <div class="info-item"><small>Plataforma</small><strong>${esc(f.plataforma)}</strong></div>
-              <div class="info-item full"><small>Foco escolhido</small><strong>${esc(f.foco)}</strong></div>
-              <div class="info-item"><small>Já foi RX?</small><strong>${esc(f.ja_foi_rx)}</strong></div>
-              <div class="info-item"><small>TAG em 24h?</small><strong>${esc(f.coloca_tag)}</strong></div>
-              <div class="info-item full"><small>WhatsApp</small><strong>${esc(f.whatsapp)}</strong></div>
+              ${detalhesHtml}
             </div>
 
             <div class="obs-box">
@@ -399,7 +467,7 @@
     btn.textContent = 'Entrar no painel';
   });
 
-  // Destaca o botão "Salvar nota" em dourado quando o texto for alterado
+  // Destaca o botão "Salvar nota" quando houver edição
   $('#lista').addEventListener('input', e => {
     const campo = e.target.closest('.obs-input');
     if (!campo) return;
@@ -411,7 +479,7 @@
     btn.classList.toggle('dirty', mudou);
   });
 
-  // Ações nos cards (status / salvar observação / copiar / apagar)
+  // Ações nos cards
   $('#lista').addEventListener('click', async e => {
     const btn = e.target.closest('[data-acao]');
     if (!btn) return;
@@ -430,7 +498,7 @@
 
       if (error) {
         console.error(error);
-        aviso('Erro ao atualizar status. Rode o SQL de permissão UPDATE.');
+        aviso('Erro ao atualizar status.');
         btn.disabled = false;
       } else {
         ficha.contratado = novoStatus;
@@ -453,7 +521,7 @@
 
       if (error) {
         console.error(error);
-        aviso('Erro ao salvar observação. Confirme se rodou o SQL.');
+        aviso('Erro ao salvar observação.');
       } else {
         ficha.observacao = texto;
         campo.value = texto;
@@ -486,6 +554,7 @@
 
   // Filtros e botões do topo
   $('#busca').addEventListener('input', renderizar);
+  $('#filtro-tipo').addEventListener('change', renderizar);
   $('#filtro-status').addEventListener('change', renderizar);
   $('#filtro-guilda').addEventListener('change', renderizar);
   $('#filtro-foco').addEventListener('change', renderizar);
@@ -496,7 +565,6 @@
     mostrarPainel(false);
   });
 
-  // Verifica se já está logado ao abrir a página
   db.auth.getSession().then(({ data }) => mostrarPainel(Boolean(data.session)));
 </script>
 </body>
