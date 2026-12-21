@@ -40,8 +40,15 @@
     <div class="hero-text">
       <p class="tag">Uma das 50 guildas da RX E-Sports pelo Brasil</p>
       <h1 id="chamada"></h1>
-      <p class="intro" id="intro">
-      </p>
+      <p class="intro" id="intro"></p>
+
+      <div class="guild-id-box">
+        <div class="guild-id-info">
+          <small>ID oficial da guilda no Free Fire</small>
+          <strong id="guild-id-text">2066933007</strong>
+        </div>
+        <button type="button" class="btn-copy-id" id="btn-copiar-id">Copiar ID</button>
+      </div>
       <a class="btn" data-form href="#">Preencher formulário</a>
     </div>
     <div class="stage" id="stage">
@@ -141,9 +148,20 @@
   <section class="sec"><h2>Vantagens da guilda</h2><div class="grid" id="vantagens"></div></section>
   <section class="sec"><h2>Como entrar</h2><ol class="steps" id="passos"></ol></section>
   <section class="sec form-sec" id="formulario">
-    <h2>Formulário RX E-Sports</h2>
-    <p class="form-sub">Preencha seus dados abaixo e aguarde o contato da liderança.</p>
+    <h2>Formulário RX E-Sports 33</h2>
+    <p class="form-sub">Escolha a categoria abaixo, preencha seus dados e mande pedido no ID <strong>2066933007</strong> no jogo.</p>
 
+    <!-- Seletor de categoria -->
+    <div class="form-tabs" role="tablist" aria-label="Tipo de inscrição">
+      <button type="button" class="form-tab active" data-tab="geral" role="tab" aria-selected="true">
+        Inscrição Geral
+      </button>
+      <button type="button" class="form-tab tab-gg" data-tab="gg" role="tab" aria-selected="false">
+        ⚔️ Guerra de Guildas
+      </button>
+    </div>
+
+    <!-- FORMULÁRIO 1: INSCRIÇÃO GERAL -->
     <form id="form-rx" class="rx-form">
       <div class="form-grid">
         <label class="field">
@@ -228,11 +246,95 @@
 
       <div class="tag-alert">
         <strong>TAG OBRIGATÓRIA: <code>RXㅤseunick</code></strong>
-        <span>Preencha todos os campos corretamente e aguarde o contato da liderança.</span>
+        <span>Preencha todos os campos corretamente e envie convite no ID da guilda <code>2066933007</code>.</span>
       </div>
 
-      <button type="submit" class="btn submit-btn" id="btn-enviar">Enviar inscrição</button>
+      <button type="submit" class="btn submit-btn" id="btn-enviar">Enviar inscrição geral</button>
       <p class="form-status" id="form-status" aria-live="polite"></p>
+    </form>
+
+    <!-- FORMULÁRIO 2: GUERRA DE GUILDAS (COMPETITIVO) -->
+    <form id="form-gg" class="rx-form hidden-form">
+      <div class="form-grid">
+        <label class="field">
+          <span>Nome</span>
+          <input type="text" name="nome" required placeholder="Ex: Marcos">
+        </label>
+
+        <label class="field">
+          <span>Idade</span>
+          <input type="number" name="idade" min="10" max="80" required placeholder="Ex: 20">
+        </label>
+
+        <label class="field">
+          <span>Nick no Free Fire</span>
+          <input type="text" name="nick" required placeholder="Ex: RXㅤMARCOS">
+        </label>
+
+        <label class="field">
+          <span>ID da conta</span>
+          <input type="text" name="uid" inputmode="numeric" required placeholder="Ex: 1234567890">
+        </label>
+
+        <label class="field">
+          <span>Level da conta</span>
+          <input type="number" name="level" min="1" max="100" required placeholder="Ex: 70">
+        </label>
+
+        <label class="field">
+          <span>WhatsApp (com DDD)</span>
+          <div class="phone-wrap">
+            <span class="phone-prefix">+55</span>
+            <input type="tel" name="whatsapp" required placeholder="11 99999-9999">
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Quantidade de honras semanais</span>
+          <input type="number" name="honras" min="0" required placeholder="Ex: 3000">
+        </label>
+
+        <label class="field">
+          <span>Quantos pontos em média você faz na GG?</span>
+          <input type="text" name="pontos_gg" required placeholder="Ex: 250 pontos">
+        </label>
+      </div>
+
+      <fieldset class="choice-group">
+        <legend>⚔️ Função na Guerra de Guildas</legend>
+        <div class="choices">
+          <label class="chip"><input type="radio" name="funcao_gg" value="RUSH" required><span>RUSH</span></label>
+          <label class="chip"><input type="radio" name="funcao_gg" value="CURA"><span>CURA</span></label>
+          <label class="chip"><input type="radio" name="funcao_gg" value="FULL GÁS"><span>FULL GÁS</span></label>
+          <label class="chip"><input type="radio" name="funcao_gg" value="CORINGA (CURA E GÁS)"><span>CORINGA (CURA E GÁS)</span></label>
+        </div>
+      </fieldset>
+
+      <div class="form-grid">
+        <fieldset class="choice-group">
+          <legend>📌 Disponibilidade Sexta-feira (19:00 às 22:00)</legend>
+          <div class="choices">
+            <label class="chip"><input type="radio" name="disp_sexta" value="Sim" required><span>Sim</span></label>
+            <label class="chip"><input type="radio" name="disp_sexta" value="Não"><span>Não</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="choice-group">
+          <legend>📌 Disponibilidade Sábado (16:00 às 22:00)</legend>
+          <div class="choices">
+            <label class="chip"><input type="radio" name="disp_sabado" value="Sim" required><span>Sim</span></label>
+            <label class="chip"><input type="radio" name="disp_sabado" value="Não"><span>Não</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="tag-alert">
+        <strong>⚠️ ATENÇÃO — PRAZO DE TROCA NICK COM TAG: 15 DIAS</strong>
+        <span>Copie o ID <code>2066933007</code>, busque a RX 33 no Free Fire e envie convite após preencher a ficha.</span>
+      </div>
+
+      <button type="submit" class="btn submit-btn" id="btn-enviar-gg">Enviar ficha Guerra de Guildas</button>
+      <p class="form-status" id="form-status-gg" aria-live="polite"></p>
     </form>
   </section>
 </main>
