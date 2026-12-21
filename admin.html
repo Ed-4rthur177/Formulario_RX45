@@ -235,6 +235,7 @@
         `🥉 *NICK:* ${f.nick}`,
         `🆔 *ID:* ${f.uid}`,
         `⬆️ *LEVEL:* ${f.level}`,
+        `📱 *PLATAFORMA:* ${f.plataforma || '-'}`,
         `📱 *WHATSAPP:* ${f.whatsapp}`,
         `🧮 *QUANTIDADE HONRAS SEMANAIS:* ${f.honras}`,
         ``,
@@ -345,6 +346,7 @@
         <div class="info-item"><small>Level</small><strong>Nv. ${esc(f.level)}</strong></div>
         <div class="info-item destaque"><small>⚔️ Função GG</small><strong>${esc(f.funcao_gg || '-')}</strong></div>
         <div class="info-item destaque"><small>🛡️ Média pontos GG</small><strong>${esc(f.pontos_gg || '-')}</strong></div>
+        <div class="info-item"><small>Plataforma</small><strong>${esc(f.plataforma || '-')}</strong></div>
         <div class="info-item"><small>Honras semanais</small><strong>${esc(f.honras)}</strong></div>
         <div class="info-item"><small>Prazo TAG</small><strong>15 dias</strong></div>
         <div class="info-item"><small>Sexta (19h–22h)</small><strong>${esc(f.disp_sexta || '-')}</strong></div>
