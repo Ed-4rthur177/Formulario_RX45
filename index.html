@@ -36,19 +36,23 @@
   <a class="btn sm" data-form href="#">Quero entrar</a>
 </header>
 <main id="topo">
-  <section class="hero">
-    <div class="hero-text">
+ <div class="hero-text">
       <p class="tag">Uma das 50 guildas da RX E-Sports pelo Brasil</p>
       <h1 id="chamada"></h1>
       <p class="intro" id="intro"></p>
 
-      <div class="guild-id-box">
-        <div class="guild-id-info">
-          <small>ID oficial da guilda no Free Fire</small>
-          <strong id="guild-id-text">2066933007</strong>
+      <div class="hero-actions">
+        <a class="btn" data-form href="#">Preencher formulário</a>
+
+        <div class="guild-id-box">
+          <div class="guild-id-info">
+            <small>ID oficial da guilda no Free Fire</small>
+            <strong id="guild-id-text">2066933007</strong>
+          </div>
+          <button type="button" class="btn-copy-id" id="btn-copiar-id">Copiar ID</button>
         </div>
-        <button type="button" class="btn-copy-id" id="btn-copiar-id">Copiar ID</button>
       </div>
+    </div>
       <a class="btn" data-form href="#">Preencher formulário</a>
     </div>
     <div class="stage" id="stage">
@@ -308,13 +312,15 @@
         </div>
       </fieldset>
 
-      <fieldset class="choice-group">
+     <fieldset class="choice-group">
         <legend>⚔️ Função na Guerra de Guildas</legend>
         <div class="choices">
           <label class="chip"><input type="radio" name="funcao_gg" value="RUSH" required><span>RUSH</span></label>
+          <label class="chip"><input type="radio" name="funcao_gg" value="SUPORTE"><span>SUPORTE</span></label>
           <label class="chip"><input type="radio" name="funcao_gg" value="CURA"><span>CURA</span></label>
           <label class="chip"><input type="radio" name="funcao_gg" value="FULL GÁS"><span>FULL GÁS</span></label>
           <label class="chip"><input type="radio" name="funcao_gg" value="CORINGA (CURA E GÁS)"><span>CORINGA (CURA E GÁS)</span></label>
+          <label class="chip"><input type="radio" name="funcao_gg" value="CORINGA (RUSH E SUPORTE)"><span>CORINGA (RUSH E SUPORTE)</span></label>
         </div>
       </fieldset>
 
