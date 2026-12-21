@@ -167,6 +167,16 @@ footer{padding:2rem;text-align:center;color:var(--mut);border-top:1px solid rgba
 
 @media(max-width:680px){.form-grid{grid-template-columns:1fr}.rx-form{padding:1.6rem 1.2rem}}
 
+/* Empilha "Preencher formulário" no centro e o ID da guilda logo abaixo */
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.4rem;
+  width: 100%;
+}
+
 /* Caixa do ID da guilda com botão copiar */
 .guild-id-box {
   display: inline-flex;
