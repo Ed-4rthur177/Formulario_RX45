@@ -167,11 +167,11 @@ footer{padding:2rem;text-align:center;color:var(--mut);border-top:1px solid rgba
 
 @media(max-width:680px){.form-grid{grid-template-columns:1fr}.rx-form{padding:1.6rem 1.2rem}}
 
-/* Mantém "Preencher formulário" na posição original à esquerda e o ID logo abaixo */
+/* Mobile (até 860px): mantém exatamente como já está funcionando */
 .hero-actions {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 1rem;
   margin-top: 0;
 }
@@ -181,9 +181,9 @@ footer{padding:2rem;text-align:center;color:var(--mut);border-top:1px solid rgba
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin: 0 0 1.4rem;
-  padding: .75rem 1rem;
+  gap: .85rem;
+  margin: 0;
+  padding: .62rem .95rem;
   border-radius: 10px;
   background: rgba(255, 184, 0, .09);
   border: 1.5px solid rgba(255, 184, 0, .45);
@@ -271,48 +271,51 @@ footer{padding:2rem;text-align:center;color:var(--mut);border-top:1px solid rgba
   .guild-id-box { width: 100%; }
 }
 
-/* Centraliza os botões no celular acompanhando o texto */
-@media (max-width: 860px) {
- .hero-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 0;
-   
-}
-
-  .guild-id-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .85rem;
-  margin: 0;
-  padding: .62rem .95rem;
-  border-radius: 10px;
-  background: rgba(255, 184, 0, .09);
-  border: 1.5px solid rgba(255, 184, 0, .45);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
-  max-width: 100%;
- }
-}
+/* Computador (acima de 860px): puxa texto e botões para longe das bordas e coloca lado a lado */
 @media (min-width: 861px) {
   .hero {
-    max-width: 1280px;
+    max-width: 1140px;
     margin: 0 auto;
-    padding: 7rem clamp(2rem, 6.5vw, 5rem) 3rem;
-    grid-template-columns: 1.18fr .82fr;
+    padding: 7rem 3rem 3rem;
+    grid-template-columns: 1.28fr .72fr;
+    gap: 2rem;
+  }
+
+  .stage {
+    max-width: 390px;
   }
 
   .hero-actions {
     flex-direction: row;
     align-items: center;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: .9rem;
   }
 
   .hero-actions .btn {
-    padding: .95rem 1.75rem;
+    padding: .88rem 1.35rem;
+    font-size: 1rem;
     white-space: nowrap;
   }
+
+  .guild-id-box {
+    padding: .48rem .75rem;
+    gap: .7rem;
+  }
+
+  .guild-id-info small {
+    font-size: .66rem;
+    white-space: nowrap;
+  }
+
+  .guild-id-info strong {
+    font-size: 1.18rem;
+  }
+
+  .btn-copy-id {
+    padding: .48rem .78rem;
+    font-size: .8rem;
+  }
 }
+
+
