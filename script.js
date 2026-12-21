@@ -240,7 +240,14 @@ if (formGeral) {
     e.preventDefault();
     const btn = $('#btn-enviar');
     const status = $('#form-status');
-    const dados = Object.fromEntries(new FormData(formGeral).entries());
+    const fd = new FormData(formGeral);
+    const dados = Object.fromEntries(fd.entries());
+    const plataformas = fd.getAll('plataforma');
+
+    if (!plataformas.length) {
+      aviso('Selecione pelo menos uma plataforma (Mobile ou Emulador).');
+      return;
+    }
 
     const telLimpo = dados.whatsapp.replace(/\D/g, '');
     if (telLimpo.length < 10 || telLimpo.length > 11) {
@@ -263,7 +270,7 @@ if (formGeral) {
       patente: dados.patente.trim(),
       honras: Number(dados.honras),
       whatsapp: '+55' + telLimpo,
-      plataforma: dados.plataforma,
+      plataforma: plataformas.join(' / '),
       foco: dados.foco,
       ja_foi_rx: dados.jaFoiRx,
       coloca_tag: dados.colocaTag
@@ -289,7 +296,14 @@ if (formGG) {
     e.preventDefault();
     const btn = $('#btn-enviar-gg');
     const status = $('#form-status-gg');
-    const dados = Object.fromEntries(new FormData(formGG).entries());
+    const fd = new FormData(formGG);
+    const dados = Object.fromEntries(fd.entries());
+    const plataformas = fd.getAll('plataforma');
+
+    if (!plataformas.length) {
+      aviso('Selecione pelo menos uma plataforma (Mobile ou Emulador).');
+      return;
+    }
 
     const telLimpo = dados.whatsapp.replace(/\D/g, '');
     if (telLimpo.length < 10 || telLimpo.length > 11) {
@@ -311,6 +325,7 @@ if (formGG) {
       level: Number(dados.level),
       honras: Number(dados.honras),
       whatsapp: '+55' + telLimpo,
+      plataforma: plataformas.join(' / '),
       funcao_gg: dados.funcao_gg,
       pontos_gg: dados.pontos_gg.trim(),
       disp_sexta: dados.disp_sexta,
